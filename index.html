@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crosswind • Duel</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="menu">
+      <div id="portrait"><div class="vista"></div><div class="vista sand"></div></div><div id="veil"></div><aside><i></i><span id="mapName">Shoots</span></aside>
+      <div id="dust"></div>
+      <header>
+        <span class="emblem"><i></i><i></i><i></i></span><b>CROSSWIND</b
+        ><span class="grow"></span><button id="custom">CROSSHAIR</button><button id="guide">CONTROLS</button
+        ><button id="settings">⚙ &nbsp; SETTINGS</button>
+      </header>
+      <section id="home">
+        <div class="kicker"><i></i> 1V1 &nbsp; / &nbsp; SINGLE PLAYER</div>
+        <h1>CROSS<span>WIND</span></h1>
+        <div class="rules">First to 16 <i></i> 60-second rounds</div>
+        <div class="field">
+          <label>BATTLEFIELD</label>
+          <div class="maps"><button disabled class="mapChoice" aria-pressed="true">SHOOTS</button><button disabled class="mapChoice">DUST2 SHORT</button></div>
+        </div>
+        <div class="field">
+          <label>BOT DIFFICULTY</label
+          ><select id="difficulty" hidden>
+            <option>Easy</option>
+            <option selected>Medium</option>
+            <option>Hard</option>
+          </select>
+          <div id="levels">
+            <button>EASY</button><button aria-pressed="true">MEDIUM</button
+            ><button>HARD</button>
+          </div>
+        </div>
+        <button id="start" disabled>LOADING ARENA</button
+        ><button id="practice" disabled>TRAINING RANGE</button><button id="leave" hidden>END MATCH</button>
+        <div id="note"></div>
+      </section>
+      <footer>
+        <span class="dot"></span><span id="status">PREPARING ARENA</span
+        ><span class="grow"></span> CROSSWIND &nbsp; / &nbsp; V4.1
+      </footer>
+    </div>
+    <dialog id="studio"><form method="dialog"><h2>Crosshair studio<button>✕</button></h2></form>
+<div class="bar"><select id="slots"></select><button id="rename">Rename</button><button id="duplicate">Duplicate</button><button id="restore">Reset</button></div>
+<canvas id="preview" width="160" height="130"></canvas>
+<select id="mode"><option value="P">Hip-fire</option><option value="S">Aim down sights</option></select>
+<div id="controls"></div><div class="bar"><input id="share" readonly><button id="copy">COPY</button><button id="paste">IMPORT</button></div><output id="feedback"></output></dialog>
+<dialog id="importer"><form method="dialog"><h2>Import profile<button>✕</button></h2></form><input id="inputCode" maxlength="2048" placeholder="Paste Crosswind code"><button id="apply">SAVE NEW PROFILE</button><output id="invalid"></output></dialog>
+<dialog id="help">
+      <form method="dialog">
+        <h2>Controls<button>✕</button></h2>
+      </form>
+      <div id="keys"></div>
+    </dialog>
+    <dialog id="prefs">
+      <form method="dialog">
+        <h2>Settings<button>✕</button></h2>
+      </form>
+      <label
+        >MASTER VOLUME<input
+          id="volume"
+          type="range"
+          min="0"
+          max="100"
+          value="45" /></label
+      ><label
+        >MOUSE SENSITIVITY<input
+          id="sens"
+          type="range"
+          min="1"
+          max="100"
+          value="35" /></label
+      ><label
+        >GRAPHICS<select id="quality">
+          <option>Performance</option>
+          <option selected>Balanced</option>
+          <option>High</option><option>Ultra</option>
+        </select></label
+      >
+      <label>MENU SOUNDS<input type="range" id="ui" value="50"></label><h3>KEY BINDINGS</h3>
+      <div id="bindings"></div>
+      <p>Left click to fire · Hold right click to aim · Esc to pause</p>
+      <button id="reset">RESTORE DEFAULTS</button>
+    </dialog>
+    <div id="hud" hidden>
+      <div id="top">
+        <strong id="own"></strong>
+        <div>
+          <small id="round"></small>
+          <div id="clock"></div>
+        </div>
+        <strong id="other"></strong>
+      </div>
+      <div id="hurt"></div>
+      <canvas width="160" height="160" id="reticle"></canvas>
+      <div id="hit"></div>
+      <div id="info"></div>
+      <div id="vitals"></div>
+      <div id="ammo"></div>
+      <div id="message"></div>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
